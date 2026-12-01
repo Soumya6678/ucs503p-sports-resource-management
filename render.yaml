@@ -1,0 +1,23 @@
+# Render Blueprint for the Sports Resource Management System API.
+# Render -> New -> Blueprint -> pick this repository. Fill DATABASE_URL (Neon connection string) when asked.
+services:
+  - type: web
+    name: srms-api
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: code
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata

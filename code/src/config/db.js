@@ -10,16 +10,17 @@ types.setTypeParser(types.builtins.NUMERIC, (v) => (v === null ? null : Number(v
 // Return DATE columns as plain 'YYYY-MM-DD' strings (no time-zone shifting).
 types.setTypeParser(types.builtins.DATE, (v) => v);
 
-const pool = new Pool({
-  // Hosted databases (Neon, Render…) give a single URL and require SSL; locally we use DB_* settings.
-  ...(env.databaseUrl ? { connectionString: env.databaseUrl, ssl: { rejectUnauthorized: true } } : env.db),
-  max: 10,
-});
+// Hosted databases (e.g. Neon) give one URL and require SSL; verify the server certificate fully.
+// Use the direct (unpooled) URL: a pooler such as PgBouncer would not keep the startup options below.
+const hosted = env.databaseUrl
+  ? { connectionString: env.databaseUrl.replace(/sslmode=[^&]*/, 'sslmode=verify-full') }
+  : null;
 
-// Every session works in the business time zone. Set on connect (not as a startup option),
-// because connection poolers such as Neon's reject unknown startup parameters.
-pool.on('connect', (client) => {
-  client.query(`SET TIME ZONE '${env.timezone.replace(/'/g, '')}'`).catch(() => {});
+const pool = new Pool({
+  ...(hosted ?? env.db),
+  max: 10,
+  // Every session works in the business time zone.
+  options: `-c timezone=${env.timezone}`,
 });
 
 /**

@@ -1,6 +1,10 @@
 'use strict';
 
 const path = require('path');
+// ENV_FILE (e.g. ENV_FILE=.env.neon) loads extra settings first, so they win over .env.
+if (process.env.ENV_FILE) {
+  require('dotenv').config({ path: path.resolve(__dirname, '../..', process.env.ENV_FILE), quiet: true });
+}
 require('dotenv').config({ path: path.resolve(__dirname, '../../.env'), quiet: true });
 
 const isTest = process.env.NODE_ENV === 'test';
@@ -17,8 +21,12 @@ const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   isTest,
   port: Number(process.env.PORT || 3000),
-  // A hosted database (e.g. Neon) gives one DATABASE_URL; it takes precedence and uses SSL.
-  databaseUrl: isTest ? process.env.DATABASE_URL_TEST || '' : process.env.DATABASE_URL || '',
+  // A hosted database (e.g. Neon) gives a connection URL; it takes precedence and uses SSL.
+  // The direct (unpooled) URL is preferred: this server keeps its own pool and sets the session
+  // time zone, which Neon's PgBouncer pooler (transaction mode) would not keep.
+  databaseUrl: isTest
+    ? process.env.DATABASE_URL_TEST || ''
+    : process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL || '',
   db: {
     host: process.env.DB_HOST || 'localhost',
     port: Number(process.env.DB_PORT || 5432),

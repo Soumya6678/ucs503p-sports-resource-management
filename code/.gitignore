@@ -6,3 +6,5 @@ coverage/
 # report build tooling
 report/node_modules/
 report/diagrams/_test.*
+.neon
+.env.neon

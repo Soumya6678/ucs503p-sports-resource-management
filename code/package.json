@@ -20,6 +20,8 @@
     "node": ">=20"
   },
   "dependencies": {
+    "@neon/config": "^1.14.13",
+    "@neon/env": "^2.1.16",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",

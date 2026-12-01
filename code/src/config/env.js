@@ -17,6 +17,8 @@ const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   isTest,
   port: Number(process.env.PORT || 3000),
+  // A hosted database (e.g. Neon) gives one DATABASE_URL; it takes precedence and uses SSL.
+  databaseUrl: isTest ? process.env.DATABASE_URL_TEST || '' : process.env.DATABASE_URL || '',
   db: {
     host: process.env.DB_HOST || 'localhost',
     port: Number(process.env.DB_PORT || 5432),

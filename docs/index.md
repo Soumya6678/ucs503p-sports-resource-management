@@ -20,7 +20,7 @@ are student, coach, sports officer, maintenance staff and admin.
 
 ## Live demo
 
-- App: <https://relaxed-maamoul-c2e4cc.netlify.app>
+- App: <https://sportshub-tiet.netlify.app>
 - API health check: <https://srms-api-s04q.onrender.com/api/health>
 
 The API runs on a free Render instance, so the first request after it has

@@ -28,7 +28,7 @@ admin.
 
 ## Live demo
 
-- App: <https://relaxed-maamoul-c2e4cc.netlify.app>
+- App: <https://sportshub-tiet.netlify.app>
 - API health check: <https://srms-api-s04q.onrender.com/api/health>
 
 The API runs on a free Render instance. After the API has been idle, the

@@ -78,7 +78,7 @@ Run the script again the day before a demo: dates (today, overdue, upcoming) are
 | Ishaan Nair | `ishaan.nair@thapar.edu` | Active |
 | Vivaan Jindal | `vivaan.jindal@thapar.edu` | Active |
 | Pallavi Jindal | `pallavi.jindal@thapar.edu` | Active |
-| Jaskaran Joshi | `jaskaran.joshi@thapar.edu` | Active |
+| Jaskaran Joshi | `jaskaran.joshi@thapar.edu` | Deactivated |
 | Nikhil Rana | `nikhil.rana@thapar.edu` | Active |
 | Meera Mehta | `meera.mehta@thapar.edu` | Active |
 | Riya Dhillon | `riya.dhillon@thapar.edu` | Active |
@@ -88,7 +88,7 @@ Run the script again the day before a demo: dates (today, overdue, upcoming) are
 | Arjun Sethi | `arjun.sethi@thapar.edu` | Active |
 | Saanvi Khanna | `saanvi.khanna@thapar.edu` | Active |
 | Diya Reddy | `diya.reddy@thapar.edu` | Active |
-| Ishita Singh | `ishita.singh@thapar.edu` | Active |
+| Ishita Singh | `ishita.singh@thapar.edu` | Deactivated |
 | Rahul Malhotra | `rahul.malhotra@thapar.edu` | Active |
 | Utkarsh Saini | `utkarsh.saini@thapar.edu` | Active |
 | Harleen Bhatia | `harleen.bhatia@thapar.edu` | Active |
@@ -142,7 +142,7 @@ Run the script again the day before a demo: dates (today, overdue, upcoming) are
 | Kabir Bhatia | `kabir.bhatia@thapar.edu` | Active |
 | Mehul Arora | `mehul.arora@thapar.edu` | Active |
 | Pranav Aggarwal | `pranav.aggarwal@thapar.edu` | Active |
-| Navya Kapoor | `navya.kapoor@thapar.edu` | Deactivated |
+| Navya Kapoor | `navya.kapoor@thapar.edu` | Active |
 | Simran Thakur | `simran.thakur@thapar.edu` | Active |
 | Mehul Iyer | `mehul.iyer@thapar.edu` | Active |
 | Siddharth Sethi | `siddharth.sethi@thapar.edu` | Active |
@@ -188,7 +188,7 @@ Run the script again the day before a demo: dates (today, overdue, upcoming) are
 | Karan Aggarwal | `karan.aggarwal@thapar.edu` | Active |
 | Saanvi Nair | `saanvi.nair@thapar.edu` | Active |
 | Ishaan Mehta | `ishaan.mehta@thapar.edu` | Active |
-| Sneha Sharma | `sneha.sharma@thapar.edu` | Deactivated |
+| Sneha Sharma | `sneha.sharma@thapar.edu` | Active |
 | Vivaan Jindal | `vivaan.jindal2@thapar.edu` | Active |
 | Tanya Arora | `tanya.arora@thapar.edu` | Active |
 | Diya Thakur | `diya.thakur@thapar.edu` | Active |

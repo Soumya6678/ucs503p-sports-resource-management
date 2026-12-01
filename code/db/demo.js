@@ -350,9 +350,12 @@ async function demo() {
   ];
   const now = async () => (await q('SELECT clock_timestamp() AS t')).rows[0].t;
   /** Moves everything created since `since` back by `days` days. */
+  // Disabling triggers needs a superuser; hosted databases (e.g. Neon) don't grant that. There,
+  // updated_at simply shows when the data was loaded, which no screen relies on.
+  const { rows: [me] } = await q('SELECT rolsuper FROM pg_roles WHERE rolname = current_user');
   async function shiftBack(since, days) {
     await db.withTransaction(async (c) => {
-      await c.query("SET LOCAL session_replication_role = 'replica'"); // keep updated_at triggers from resetting it
+      if (me.rolsuper) await c.query("SET LOCAL session_replication_role = 'replica'"); // keep updated_at triggers from resetting it
       const iv = `${days} days`;
       for (const [table, key, cols] of SHIFT) {
         const set = cols.map((col) => `${col} = ${col} - $2::interval`).join(', ');

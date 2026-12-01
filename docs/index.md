@@ -1,40 +1,59 @@
-﻿![Tiet Logo](assets/tiet-logo.svg){ .tiet-logo }
+![Tiet Logo](assets/tiet-logo.svg){ .tiet-logo }
 
 **UCS503: Software Engineering (Project)**  
 **TIET Patiala**
 
-# The Sum Function in C++
+# Sports Resource Management System
 
-**Author(s)**:
+**Team**:
 
-`(RGB)` Raghav B. Venkataramaiyer `<bv.raghav -at-
-thapar -dot- edu>`
+- Soumya Smita Sahoo (1024240041)
+- Himasri Chadalavada (1024240038)
+- Gaganpreet Kaur (1024240044)
 
-This project creates a sum function in c++ as a sample
-to illustrate how to compile a shared library and
-distribute it for use along with the binary.
+**Faculty**: Ms. Anushka
 
-## Installation
+SportsHub is a web and mobile app for the sports department. It handles
+equipment issue and return, facility booking, team management and auditions,
+maintenance and repair of equipment, fines, and notifications. Its five roles
+are student, coach, sports officer, maintenance staff and admin.
 
-``` shell
-make -C code
-```
+## Live demo
 
-This will create create a folder `dist` in `code`
-folder, with following contents
+- App: <https://relaxed-maamoul-c2e4cc.netlify.app>
+- API health check: <https://srms-api-s04q.onrender.com/api/health>
 
-```
-dist
- +-lib
- |  \-libbvr_math.so
- +-bin
-    \-run
-```
+The API runs on a free Render instance, so the first request after it has
+been idle can take up to a minute.
 
-## Usage
+## Tech stack
+
+| Part | Technology |
+|---|---|
+| Frontend | Flutter (web and Android), Riverpod, go_router, Dio |
+| Backend | Node.js, Express 5, Zod validation, JWT with rotating refresh tokens |
+| Database | PostgreSQL (Neon in production) |
+| Hosting | Netlify (app), Render (API), Neon (database) |
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| `code/` | Backend (`src/`, `db/`) and Flutter app (`mobile/`) |
+| `project-proposal/` | Project proposal |
+| `project-report-prototype-stage/` | Prototype-stage report |
+| `project-report-final/` | Final project report (PDF) |
+| `journals/` | Weekly journals of each team member |
+| `docs/` | This documentation site and the SRS |
+
+## Running locally
 
 ``` shell
 cd code
-export LD_LIBRARY_PATH=dist/lib
-./dist/bin/run
+npm install
+npm run db:migrate
+npm run db:demo
+npm run dev
 ```
+
+Then run the app from `code/mobile` with `flutter run -d chrome`.

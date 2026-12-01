@@ -1,0 +1,54 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "app-web",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "cd mobile && flutter run -d web-server --web-port 5173 --web-hostname localhost"
+      ],
+      "port": 5173,
+      "autoPort": false
+    },
+    {
+      "name": "api-3100",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set PORT=3100&& set JOBS_ENABLED=false&& node src/server.js"
+      ],
+      "port": 3100,
+      "autoPort": false
+    },
+    {
+      "name": "api-e2e-3100",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set NODE_ENV=test&& set PORT=3100&& node src/server.js"
+      ],
+      "port": 3100,
+      "autoPort": false
+    },
+    {
+      "name": "app-web-3100",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "cd mobile && flutter run -d web-server --web-port 5173 --web-hostname localhost --dart-define=API_BASE_URL=http://localhost:3100/api"
+      ],
+      "port": 5173,
+      "autoPort": false
+    }
+  ]
+}

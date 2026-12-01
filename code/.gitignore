@@ -1,0 +1,8 @@
+node_modules/
+.env
+coverage/
+*.log
+
+# report build tooling
+report/node_modules/
+report/diagrams/_test.*

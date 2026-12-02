@@ -1,0 +1,980 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\itshape UCS503- Software Engineering Lab}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\large\bfseries UCS503 - Software Engineering Lab\par}
+\vspace{2.5cm}
+{\LARGE\bfseries Sports Resource Management System\par}
+\vspace{1.2cm}
+{\large UCS 503 Software Engineering Project Report\par}
+\vspace{0.3cm}
+{\large\bfseries END-Semester Evaluation\par}
+\vspace{2cm}
+\begin{flushleft}
+\hspace{4cm}\textbf{Submitted by:}\\[6pt]
+
+\hspace{5cm}(1024240041)\quad Soumya Smita Sahoo\\[3pt]
+\hspace{5cm}(1024240038)\quad Himasri Chadalavada\\[3pt]
+\hspace{5cm}(1024240044)\quad Gaganpreet Kaur\\[3pt]
+\vspace{1cm}
+\hspace{4cm}BE Third Year, CSE
+\end{flushleft}
+\vspace{1.2cm}
+\begin{flushright}
+\textbf{Submitted to:}\\
+Ms. Anushka
+\end{flushright}
+\vfill
+{\large\bfseries Computer Science and Engineering Department\par}
+{Thapar Institute of Engineering and Technology, Patiala\par}
+{December 2026\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Project Selection Phase}
+\subsection{Software Bid}
+This bid proposes the development of the Sports Resource Management System for the TIET sports office by a team of three students as the UCS503 Software Engineering project. It describes the problem, the proposed solution, the technology, the team, the schedule, the effort and the risks.
+
+\subsubsection*{Problem}
+Equipment issue and return, facility booking and repair tracking are done manually. This causes double bookings, lost and unreturned equipment, unrecorded damage, long queues at the issue desk and no data for planning purchases.
+
+\subsubsection*{Proposed solution}
+A mobile application for all users backed by a secure REST API and a relational database. Business rules (limits, waitlists, fines, bans, approvals) are enforced on the server, so the same rules apply to every user and every screen.
+
+\subsubsection*{Team}
+\begin{center}
+\begin{tabular}{|p{0.226\linewidth}|p{0.160\linewidth}|p{0.555\linewidth}|}
+\hline
+\textbf{Name} & \textbf{Roll number} & \textbf{Responsibility} \\ \hline
+Soumya Smita Sahoo & 1024240041 & Backend: REST API, PostgreSQL database, authentication and security, business rules, backend testing \\ \hline
+Himasri Chadalavada & 1024240038 & Frontend: Flutter app, screens and dashboards for all five roles, app–API integration, app testing \\ \hline
+Gaganpreet Kaur & 1024240044 & Analysis and design: UML and DFD diagrams, SRS, user stories, test documentation, report preparation \\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection*{Technology}
+\begin{center}
+\begin{tabular}{|p{0.207\linewidth}|p{0.733\linewidth}|}
+\hline
+\textbf{Layer} & \textbf{Technology} \\ \hline
+Mobile app & Flutter (Dart), Material 3, Riverpod for state, go\_router for navigation, Dio for HTTP \\ \hline
+Backend & Node.js with Express 5, layered as routes $\rightarrow$ controllers $\rightarrow$ services $\rightarrow$ repositories \\ \hline
+Database & PostgreSQL 16 with constraints, triggers and migrations \\ \hline
+Security & JWT access tokens (1 hour) with rotating refresh tokens, bcrypt password hashing, role-based permissions, rate limiting \\ \hline
+Validation & Zod schemas on every request body and query \\ \hline
+Testing & Jest + Supertest (backend), flutter\_test widget tests with a fake backend (app) \\ \hline
+Tools & Git, VS Code, Postman, draw.io, Chrome DevTools \\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection*{Schedule}
+\begin{center}
+\begin{tabular}{|p{0.085\linewidth}|p{0.470\linewidth}|p{0.141\linewidth}|p{0.244\linewidth}|}
+\hline
+\textbf{Phase} & \textbf{Work} & \textbf{Period} & \textbf{Lead} \\ \hline
+1 & Project selection, bid and overview & Weeks 1–2 & All \\ \hline
+2 & Requirement analysis: use cases, DFDs, SRS, user stories & Weeks 3–5 & Gaganpreet (lead), all \\ \hline
+3 & Design: database schema, class, sequence, state diagrams & Weeks 5–7 & Gaganpreet, Soumya \\ \hline
+4 & Backend: database, authentication, all modules and tests & Weeks 6–10 & Soumya \\ \hline
+5 & Frontend: design system, five role dashboards and all screens & Weeks 8–12 & Himasri \\ \hline
+6 & Integration, end-to-end testing and peer testing & Weeks 12–13 & All \\ \hline
+7 & Documentation, deployment and final report & Weeks 13–14 & Gaganpreet (lead), all \\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection*{Estimated effort}
+\begin{center}
+\begin{tabular}{|p{0.564\linewidth}|p{0.376\linewidth}|}
+\hline
+\textbf{Activity} & \textbf{Person-hours} \\ \hline
+Analysis and design & 70 \\ \hline
+Backend development and tests & 140 \\ \hline
+Frontend development and tests & 150 \\ \hline
+Integration and system testing & 50 \\ \hline
+Documentation and report & 40 \\ \hline
+Total & 450 person-hours (about 150 hours per member) \\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection*{Risks and mitigation}
+\begin{center}
+\begin{tabular}{|p{0.376\linewidth}|p{0.564\linewidth}|}
+\hline
+\textbf{Risk} & \textbf{Mitigation} \\ \hline
+Requirements change during the semester & Business rules kept in one place (services) and in editable system settings \\ \hline
+Two users book the same slot at the same moment & Database exclusion constraint makes double booking impossible \\ \hline
+Unauthorised access to admin functions & Server-side permission checks on every endpoint; the role is never taken from the client \\ \hline
+Team member unavailable & Code in Git with tests and documentation so others can continue \\ \hline
+No Android device for testing & App developed and tested as Flutter web at phone size, plus widget tests \\ \hline
+\end{tabular}
+\end{center}
+
+\subsubsection*{Deliverables}
+\begin{itemize}
+  \item Flutter mobile application (also runs in a web browser)
+  \item Node.js REST API with 107 endpoints and PostgreSQL database with 29 tables
+  \item Automated tests: 554 backend tests and 218 app tests
+  \item SRS, UML and DFD diagrams, API documentation, user guide and this report
+\end{itemize}
+
+\subsection{Project Overview}
+Thapar Institute of Engineering and Technology (TIET) has a large sports office that lends equipment, runs grounds and courts, keeps equipment in repair and supports university teams. Most of this work is still done on paper registers and over phone calls: students do not know what is in stock, bookings clash, damaged items are forgotten in a corner and coaches announce trials on notice boards.
+
+The Sports Resource Management System (named SportsHub in the app) replaces these registers with one mobile application and one backend shared by everyone involved. A student can see what equipment is available and request it, book a court in a free slot, join a team through auditions and report damage. The Sports Officer issues and takes back equipment, monitors bookings, blocks facilities, settles fines and checks repairs. Maintenance staff receive repair jobs and record their work. Coaches manage teams, run auditions and book practice sessions. An Admin manages accounts, roles and permissions, system settings and reports.
+
+The system enforces the sports office rules automatically: one item per sport per student, booking hours and limits, waitlists when stock runs out, fines for damaged or lost items, a temporary booking ban after repeated no-shows, and a full audit log of every important action.
+
+\subsubsection*{Objectives}
+\begin{itemize}
+  \item Give every user an up-to-date view of equipment stock and facility availability.
+  \item Replace paper registers for equipment issue and return with a recorded, auditable process.
+  \item Prevent booking clashes and enforce fair-use limits automatically.
+  \item Track every damaged item from report to repair (or write-off) so that nothing is lost.
+  \item Let coaches run auditions and build teams inside the system.
+  \item Give the Admin and Sports Officer reports for decisions (usage, bookings, maintenance, fines).
+\end{itemize}
+
+\subsubsection*{Scope}
+\textbf{In scope:}
+\begin{itemize}
+  \item Five roles: Student, Coach, Sports Officer, Maintenance Staff and Admin, each with its own dashboard.
+  \item Equipment catalogue, requests with waitlist, issue desk, returns with inspection, lost items and fines.
+  \item Facility catalogue, slot-based booking, facility blocks, no-show tracking and booking bans.
+  \item Damage reporting and the full repair workflow with checking by the Sports Officer.
+  \item Teams, direct invitations, auditions with eligibility rules, selection and finalisation.
+  \item In-app notifications and announcements, feedback, reports and an audit log.
+  \item Role-based permissions that the Admin can change, and system settings (hours, limits, fines).
+\end{itemize}
+
+\textbf{Out of scope:}
+\begin{itemize}
+  \item Online payment of fines (fines are paid at the sports office and marked paid by the officer).
+  \item Email or SMS messages and push notifications to phones (only in-app notifications).
+  \item Photos of damage and profile pictures (no file uploads).
+  \item Tracking of each individual physical unit; equipment is tracked per item type with unit counts.
+\end{itemize}
+
+\subsubsection*{Users of the system}
+\begin{center}
+\begin{tabular}{|p{0.207\linewidth}|p{0.733\linewidth}|}
+\hline
+\textbf{User} & \textbf{What they do in the system} \\ \hline
+Student & Requests equipment, books facilities, joins teams, reports damage, gives feedback \\ \hline
+Coach & Manages teams, auditions and team bookings and equipment; messages students. Must be approved by the Admin \\ \hline
+Sports Officer & Runs the issue desk, monitors bookings, blocks facilities, assigns and checks repairs, settles fines, replies to feedback \\ \hline
+Maintenance Staff & Claims and carries out repair jobs \\ \hline
+Admin & Manages accounts, roles and permissions, sports, settings; sees reports and the audit log \\ \hline
+\end{tabular}
+\end{center}
+
+\newpage
+\section{Analysis Phase}
+\subsection{Use Cases}
+\subsubsection{Use-Case Diagrams}
+The system has five actors. Students and coaches use the equipment, booking and team functions; the Sports Officer runs the issue desk, facilities and repairs; Maintenance Staff carry out repairs; the Admin manages users, roles, settings and reports. The first figure shows the whole system and the second the equipment and maintenance subsystem, with \textless{}\textless{}include\textgreater{}\textgreater{} and \textless{}\textless{}extend\textgreater{}\textgreater{} relationships.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/usecase-overall.png}
+\caption{Use-case diagram of the whole system}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/usecase-equipment.png}
+\caption{Use-case diagram of the equipment and maintenance subsystem}
+\end{figure}
+
+\subsubsection{Use Case Templates}
+\paragraph{UC-01: Log in}
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{Use case ID} & UC-01 \\ \hline
+\textbf{Use case name} & Log in \\ \hline
+\textbf{Primary actor} & Any user (Student, Coach, Sports Officer, Maintenance Staff, Admin) \\ \hline
+\textbf{Pre-condition} & The user has an active account. \\ \hline
+\textbf{Main flow} & 1. User opens the app and enters college email and password. \newline 2. System checks the credentials against the stored bcrypt hash. \newline 3. System checks that the account is active. \newline 4. System issues an access token and a refresh token and returns the user's role and permissions. \newline 5. App opens the dashboard for that role. \\ \hline
+\textbf{Alternate flows} & 2a. Wrong email or password: the system shows ``Email or password is incorrect'' without saying which one. \newline 3a. Account deactivated: login is refused with a message to contact the sports office. \newline 3b. Coach waiting for approval: the app shows only the ``waiting for approval'' screen. \newline 2b. Ten failed attempts in 15 minutes: further attempts are blocked for the rest of the window. \\ \hline
+\textbf{Post-condition} & The user sees the dashboard of their own role; a session is recorded. \\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{UC-02: Request equipment}
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{Use case ID} & UC-02 \\ \hline
+\textbf{Use case name} & Request equipment \\ \hline
+\textbf{Primary actor} & Student (primary), Coach \\ \hline
+\textbf{Pre-condition} & User is logged in; no overdue items and no unpaid fines. \\ \hline
+\textbf{Main flow} & 1. User browses the equipment catalogue and opens an item. \newline 2. User chooses the quantity and sends the request. \newline 3. System checks the per-sport and per-team limits. \newline 4. System reserves the units if they are in stock and marks the request ACCEPTED. \newline 5. User is told to collect the item from the sports office before the request expires. \\ \hline
+\textbf{Alternate flows} & 3a. Student already holds an item of the same sport: request refused (one item per sport). \newline 4a. Not enough stock: the request is WAITLISTED and accepted automatically when stock returns. \newline 1a. User has overdue items or unpaid fines: request refused with the reason. \\ \hline
+\textbf{Post-condition} & A request exists with status ACCEPTED (reserved) or WAITLISTED. \\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{UC-03: Issue and return equipment}
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{Use case ID} & UC-03 \\ \hline
+\textbf{Use case name} & Issue and return equipment \\ \hline
+\textbf{Primary actor} & Sports Officer \\ \hline
+\textbf{Pre-condition} & An ACCEPTED request exists and the requester is present. \\ \hline
+\textbf{Main flow} & 1. Officer opens the issue desk and selects the request. \newline 2. Officer records the issue; the system sets the due time. \newline 3. When the item comes back, the officer records how many units are good, damaged or destroyed. \newline 4. System returns good units to stock, creates a maintenance job for damaged units and writes off destroyed units. \\ \hline
+\textbf{Alternate flows} & 3a. Item not returned and overdue for 7 days: officer marks it lost with a fine. \newline 3b. Damaged or destroyed: officer may add a fine. \newline 2a. Coach request: the officer may issue fewer units than requested. \\ \hline
+\textbf{Post-condition} & Stock counts are updated; damaged units are sent to maintenance; fines are recorded. \\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{UC-04: Book a facility}
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{Use case ID} & UC-04 \\ \hline
+\textbf{Use case name} & Book a facility \\ \hline
+\textbf{Primary actor} & Student, Coach \\ \hline
+\textbf{Pre-condition} & User is logged in and not under a booking ban. \\ \hline
+\textbf{Main flow} & 1. User opens a facility and picks a date. \newline 2. System shows the slot grid (free, booked, blocked, past). \newline 3. User selects a start and end slot. \newline 4. System checks opening hours, maximum length, days ahead and daily limit. \newline 5. System confirms the booking instantly. \\ \hline
+\textbf{Alternate flows} & 5a. Someone booked the slot a moment earlier: ``slot unavailable'' and the grid refreshes. \newline 4a. Facility is blocked for that time: booking refused with the block reason. \newline 1a. User has too many no-shows: booking ban until the date shown. \\ \hline
+\textbf{Post-condition} & A CONFIRMED booking exists; the slot is no longer free. \\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{UC-05: Report and repair damage}
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{Use case ID} & UC-05 \\ \hline
+\textbf{Use case name} & Report and repair damage \\ \hline
+\textbf{Primary actor} & Student / Coach (report), Maintenance Staff (repair), Sports Officer (assign and check) \\ \hline
+\textbf{Pre-condition} & A user finds damaged equipment or a damaged facility. \\ \hline
+\textbf{Main flow} & 1. User reports the damage with a description. \newline 2. Officer assigns the job to a staff member, or a staff member claims it. \newline 3. Staff starts work (IN\_PROGRESS). \newline 4. Staff marks it REPAIRED or IRREPARABLE with remarks. \newline 5. Officer checks the work and accepts it; repaired units return to stock, irreparable ones are written off. \\ \hline
+\textbf{Alternate flows} & 5a. Officer is not satisfied: the job is reopened with remarks and goes back to IN\_PROGRESS. \\ \hline
+\textbf{Post-condition} & The job is CLOSED: units are back in stock, or written off. \\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{UC-06: Conduct an audition}
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{Use case ID} & UC-06 \\ \hline
+\textbf{Use case name} & Conduct an audition \\ \hline
+\textbf{Primary actor} & Coach (primary), Student \\ \hline
+\textbf{Pre-condition} & Coach has an approved sport and an active team. \\ \hline
+\textbf{Main flow} & 1. Coach announces an audition with date, venue, deadline and eligibility (gender, year). \newline 2. Eligible students are notified and apply before the deadline. \newline 3. Coach closes registration. \newline 4. Coach selects or rejects each applicant; selected students receive invitations. \newline 5. Coach finalises; undecided applicants are rejected and decisions are locked. \newline 6. Students accept or decline their invitations. \\ \hline
+\textbf{Alternate flows} & 2a. Student not eligible: the apply button is not available. \newline 4a. Team is full: further acceptances are refused. \\ \hline
+\textbf{Post-condition} & Selected students receive invitations and join the team when they accept. \\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{UC-07: Approve a coach}
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{Use case ID} & UC-07 \\ \hline
+\textbf{Use case name} & Approve a coach \\ \hline
+\textbf{Primary actor} & Admin \\ \hline
+\textbf{Pre-condition} & A coach has registered and chosen one or more sports. \\ \hline
+\textbf{Main flow} & 1. Admin sees ``coaches waiting for approval'' on the dashboard. \newline 2. Admin opens the coach and reviews the sports. \newline 3. Admin approves or rejects each sport. \newline 4. System activates the coach and notifies them. \\ \hline
+\textbf{Alternate flows} & 3a. All sports rejected: the registration is deactivated and the coach is told. \\ \hline
+\textbf{Post-condition} & The coach account is ACTIVE for the approved sports, or deactivated if all are rejected. \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{Activity Diagram and Swimlane Diagrams}
+The activity diagram shows borrowing equipment from browsing to return, including every check the system makes. The swimlane diagrams show which role does each step of the repair workflow and of the audition workflow.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth,height=0.85\textheight,keepaspectratio]{figures/activity-equipment.png}
+\caption{Activity diagram: requesting, issuing and returning equipment}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/swimlane-repair.png}
+\caption{Swimlane diagram: damage report and repair}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/swimlane-audition.png}
+\caption{Swimlane diagram: audition and team selection}
+\end{figure}
+
+\subsection{Data Flow Diagrams (DFDs)}
+Circles are processes, rectangles are external entities, open rectangles are data stores and arrows are labelled data flows.
+
+\subsubsection{DFD Level 0}
+The context diagram shows the whole system as one process and the data exchanged with its five external entities.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/dfd-level0.png}
+\caption{DFD Level 0 (context diagram)}
+\end{figure}
+
+\subsubsection{DFD Level 1}
+Level 1 splits the system into seven processes and shows the data stores each one uses.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/dfd-level1.png}
+\caption{DFD Level 1}
+\end{figure}
+
+\subsubsection{DFD Level 2}
+Level 2 expands process 2.0 (Manage Equipment) and process 3.0 (Manage Bookings).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/dfd-level2-equipment.png}
+\caption{DFD Level 2: process 2.0 Manage Equipment}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/dfd-level2-bookings.png}
+\caption{DFD Level 2: process 3.0 Manage Bookings}
+\end{figure}
+
+\subsection{Software Requirement Specification in IEEE Format}
+\subsubsection*{1. Introduction}
+\textbf{1.1 Purpose.} This document specifies the software requirements of the Sports Resource Management System (SRMS) for the sports office of TIET. It is intended for the development team, the faculty evaluator and the sports office staff who will use the system.
+
+\textbf{1.2 Scope.} SRMS is a mobile application with a backend server that manages sports equipment, facilities, maintenance, teams and auditions. It replaces paper registers, enforces the sports office rules and keeps a complete history of every action.
+
+\textbf{1.3 Definitions, acronyms and abbreviations}
+\begin{center}
+\begin{tabular}{|p{0.207\linewidth}|p{0.733\linewidth}|}
+\hline
+\textbf{Term} & \textbf{Meaning} \\ \hline
+SRMS & Sports Resource Management System \\ \hline
+API & Application Programming Interface; here a REST API over HTTPS returning JSON \\ \hline
+JWT & JSON Web Token used as a short-lived access token \\ \hline
+Issue & Handing equipment over to a user against an accepted request \\ \hline
+Waitlist & A request that waits until stock becomes available \\ \hline
+No-show & A booking where the user did not turn up \\ \hline
+Block & A period during which a facility cannot be booked \\ \hline
+Audition & A selection event (trials) announced by a coach for a team \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{1.4 References}
+\begin{itemize}
+  \item IEEE Std 830-1998, Recommended Practice for Software Requirements Specifications
+  \item UCS503 Software Engineering course material
+  \item TIET sports office rules as recorded in docs/decisions.md of the project
+\end{itemize}
+
+\textbf{1.5 Overview.} Section 2 describes the product in general terms; Section 3 lists the specific requirements.
+
+\subsubsection*{2. Overall Description}
+\textbf{2.1 Product perspective.} SRMS is a new, self-contained system. It consists of a Flutter client application, a Node.js REST API server and a PostgreSQL database. The client never accesses the database directly; all rules are enforced by the server.
+
+\textbf{2.2 Product functions}
+\begin{itemize}
+  \item User registration, login and role-based access
+  \item Equipment catalogue, requests, waitlist, issue, return, lost items and fines
+  \item Facility catalogue, bookings, blocks, no-shows and booking bans
+  \item Damage reporting and repair workflow
+  \item Teams, invitations and auditions
+  \item Notifications, announcements and feedback
+  \item Reports, dashboards and audit log
+  \item Administration of users, roles, permissions, sports and settings
+\end{itemize}
+
+\textbf{2.3 User classes and characteristics}
+\begin{center}
+\begin{tabular}{|p{0.207\linewidth}|p{0.733\linewidth}|}
+\hline
+\textbf{User class} & \textbf{Characteristics} \\ \hline
+Student & Requests equipment, books facilities, joins teams, reports damage, gives feedback \\ \hline
+Coach & Manages teams, auditions and team bookings and equipment; messages students. Must be approved by the Admin \\ \hline
+Sports Officer & Runs the issue desk, monitors bookings, blocks facilities, assigns and checks repairs, settles fines, replies to feedback \\ \hline
+Maintenance Staff & Claims and carries out repair jobs \\ \hline
+Admin & Manages accounts, roles and permissions, sports, settings; sees reports and the audit log \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{2.4 Operating environment}
+\begin{itemize}
+  \item Client: Android phones and any modern web browser (Flutter app)
+  \item Server: Node.js 20 or later on Windows or Linux
+  \item Database: PostgreSQL 16
+  \item Network: HTTPS connection between app and server
+\end{itemize}
+
+\textbf{2.5 Design and implementation constraints}
+\begin{itemize}
+  \item Students and coaches must register with an @thapar.edu email address
+  \item All times are in Indian Standard Time (UTC+05:30)
+  \item Passwords are stored only as bcrypt hashes
+  \item Bookings fall on a 30-minute grid between opening and closing time
+\end{itemize}
+
+\textbf{2.6 Assumptions and dependencies}
+\begin{itemize}
+  \item Users have a smartphone or computer with internet access
+  \item Fines are paid in person at the sports office
+  \item The sports office keeps the equipment catalogue and stock up to date
+\end{itemize}
+
+\subsubsection*{3. Specific Requirements}
+\textbf{3.1 Functional requirements}
+\begin{longtable}{|p{0.094\linewidth}|p{0.188\linewidth}|p{0.658\linewidth}|}
+\hline
+\textbf{ID} & \textbf{Module} & \textbf{Requirement} \\ \hline
+\endhead
+FR-01 & Authentication & Users shall log in with email and password. Students and coaches shall be able to register; coaches stay pending until an Admin approves a sport. \\ \hline
+FR-02 & Authorization & Every request shall be checked against the permissions of the user's role, loaded from the database on each request. \\ \hline
+FR-03 & Equipment catalogue & Users shall see each item with available, issued and in-maintenance units, filtered by sport. \\ \hline
+FR-04 & Equipment request & Students may hold one item per sport; coaches request for a team up to a per-team limit. Requests are ACCEPTED when in stock, otherwise WAITLISTED, and expire if not collected. \\ \hline
+FR-05 & Issue and return & The officer shall issue accepted requests and record returns as good, damaged or destroyed, with optional fines. \\ \hline
+FR-06 & Overdue and lost & Issues past their due time shall be marked overdue with reminders; after 7 days overdue the officer may mark them lost with a fine. \\ \hline
+FR-07 & Fines & Users with unpaid fines or overdue items shall not be able to make new requests. Officers mark fines paid or waived. \\ \hline
+FR-08 & Facility booking & Bookings shall respect opening hours, maximum length (2 h student, 3 h coach), days ahead (14 student, 30 coach) and one booking per facility per day for students. Double booking shall be impossible. \\ \hline
+FR-09 & Facility block & The officer may block a facility for a period; confirmed bookings in that period are cancelled and their owners notified. \\ \hline
+FR-10 & No-show and ban & The officer may mark no-shows after the grace period; repeated no-shows lead to a temporary booking ban. \\ \hline
+FR-11 & Damage and repair & Users report damage; jobs move REPORTED $\rightarrow$ ASSIGNED $\rightarrow$ IN\_PROGRESS $\rightarrow$ REPAIRED / IRREPARABLE $\rightarrow$ CLOSED, with reopening by the officer. \\ \hline
+FR-12 & Teams & Coaches create teams for approved sports and invite students; students accept or decline. \\ \hline
+FR-13 & Auditions & Coaches announce auditions with eligibility rules; eligible students apply; the coach selects, rejects and finalises. \\ \hline
+FR-14 & Notifications & The system shall notify users of events that concern them; officers, admins and coaches may send announcements to allowed audiences. \\ \hline
+FR-15 & Feedback & Users may submit feedback, suggestions and complaints; the officer replies and resolves them. \\ \hline
+FR-16 & Reports and audit & The system shall provide role dashboards, usage reports and an audit log of all important actions. \\ \hline
+FR-17 & Administration & The Admin manages users (create, edit, role change, deactivate, password reset), role permissions, sports and settings. \\ \hline
+\end{longtable}
+
+\textbf{3.2 External interface requirements}
+\begin{center}
+\begin{tabular}{|p{0.226\linewidth}|p{0.714\linewidth}|}
+\hline
+\textbf{Interface} & \textbf{Description} \\ \hline
+User interface & Flutter app with Material 3 design; bottom navigation per role; works on phones and in a browser. \\ \hline
+Software interface & REST API under /api returning JSON in the form \{ success, data, meta \} or \{ success: false, error \}. \\ \hline
+Communication & HTTPS; Authorization: Bearer \textless{}token\textgreater{} header. \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{3.3 Non-functional requirements}
+\begin{center}
+\begin{tabular}{|p{0.207\linewidth}|p{0.733\linewidth}|}
+\hline
+\textbf{Attribute} & \textbf{Requirement} \\ \hline
+Performance & Typical API responses within 500 ms on the campus network; lists are paginated. \\ \hline
+Security & Passwords hashed with bcrypt; access tokens expire after 1 hour; refresh tokens rotate and are revoked on logout, password change and deactivation; login rate limited. \\ \hline
+Reliability & All multi-step operations run in database transactions; constraints prevent invalid data even if a check is missed. \\ \hline
+Usability & Each role sees only its own screens; every action shows loading, success and error states; works on 320 px screens with large text. \\ \hline
+Maintainability & Layered backend; validators and business rules in one place; 554 backend and 218 app automated tests. \\ \hline
+Auditability & Every important change is recorded in the audit log with actor, time and before/after values. \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{User Stories and Story Cards}
+Each user story follows the form ``As a \textless{}role\textgreater{}, I want \textless{}goal\textgreater{} so that \textless{}reason\textgreater{}''. Story points estimate relative effort (1 = smallest).
+
+\begin{longtable}{|p{0.094\linewidth}|p{0.620\linewidth}|p{0.113\linewidth}|p{0.113\linewidth}|}
+\hline
+\textbf{ID} & \textbf{User story} & \textbf{Priority} & \textbf{Points} \\ \hline
+\endhead
+US-01 & As a Student, I want to see which equipment is available right now so that I don't walk to the sports office for nothing. & High & 3 \\ \hline
+US-02 & As a Student, I want to request a bat and have it reserved so that it is ready when I reach the desk. & High & 5 \\ \hline
+US-03 & As a Student, I want to book a badminton court for an evening slot so that I can play without arguing over the court. & High & 5 \\ \hline
+US-04 & As a Sports Officer, I want to record returns as good, damaged or destroyed so that stock stays correct and damage is tracked. & High & 5 \\ \hline
+US-05 & As a Sports Officer, I want to block a facility for a match so that nobody books it during the event. & Medium & 3 \\ \hline
+US-06 & As a Maintenance Staff, I want to claim new repair jobs so that I know what to work on. & Medium & 2 \\ \hline
+US-07 & As a Maintenance Staff, I want to mark a job repaired with remarks so that the officer can check and return it to stock. & Medium & 2 \\ \hline
+US-08 & As a Coach, I want to announce trials for my team so that eligible students can apply. & High & 5 \\ \hline
+US-09 & As a Coach, I want to select applicants and finalise so that my squad is formed. & High & 3 \\ \hline
+US-10 & As a Admin, I want to approve a coach's sports so that only genuine coaches can create teams. & High & 2 \\ \hline
+US-11 & As a Admin, I want to change what each role may do so that the system follows the sports office policy. & Medium & 3 \\ \hline
+US-12 & As a Admin, I want to reset a forgotten password so that students are not locked out. & Medium & 2 \\ \hline
+\end{longtable}
+
+\subsubsection*{Story cards}
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{US-01} & As a Student, I want to see which equipment is available right now so that I don't walk to the sports office for nothing. \\ \hline
+\textbf{Acceptance criteria} & - Each item shows available, issued and in-maintenance units \newline - Items can be filtered by sport \\ \hline
+\textbf{Priority / Points} & High / 3 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{US-02} & As a Student, I want to request a bat and have it reserved so that it is ready when I reach the desk. \\ \hline
+\textbf{Acceptance criteria} & - Request is ACCEPTED and units reserved when in stock \newline - WAITLISTED when out of stock \newline - Refused if I already hold an item of that sport \\ \hline
+\textbf{Priority / Points} & High / 5 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{US-03} & As a Student, I want to book a badminton court for an evening slot so that I can play without arguing over the court. \\ \hline
+\textbf{Acceptance criteria} & - Only free slots can be selected \newline - Booking is confirmed instantly \newline - Two people can never book the same slot \\ \hline
+\textbf{Priority / Points} & High / 5 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{US-04} & As a Sports Officer, I want to record returns as good, damaged or destroyed so that stock stays correct and damage is tracked. \\ \hline
+\textbf{Acceptance criteria} & - Good units go back to stock \newline - Damaged units create a maintenance job \newline - A fine can be added \\ \hline
+\textbf{Priority / Points} & High / 5 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{US-05} & As a Sports Officer, I want to block a facility for a match so that nobody books it during the event. \\ \hline
+\textbf{Acceptance criteria} & - Existing bookings in the block are cancelled \newline - Affected users are notified \\ \hline
+\textbf{Priority / Points} & Medium / 3 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{US-06} & As a Maintenance Staff, I want to claim new repair jobs so that I know what to work on. \\ \hline
+\textbf{Acceptance criteria} & - Unassigned jobs are listed \newline - Claimed job moves to ASSIGNED with my name \\ \hline
+\textbf{Priority / Points} & Medium / 2 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{US-07} & As a Maintenance Staff, I want to mark a job repaired with remarks so that the officer can check and return it to stock. \\ \hline
+\textbf{Acceptance criteria} & - Remarks are required \newline - Job waits for the officer's check \\ \hline
+\textbf{Priority / Points} & Medium / 2 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{US-08} & As a Coach, I want to announce trials for my team so that eligible students can apply. \\ \hline
+\textbf{Acceptance criteria} & - Eligibility by gender and year \newline - Eligible students are notified \\ \hline
+\textbf{Priority / Points} & High / 5 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{US-09} & As a Coach, I want to select applicants and finalise so that my squad is formed. \\ \hline
+\textbf{Acceptance criteria} & - Selected students get invitations \newline - Finalising locks decisions \\ \hline
+\textbf{Priority / Points} & High / 3 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{US-10} & As a Admin, I want to approve a coach's sports so that only genuine coaches can create teams. \\ \hline
+\textbf{Acceptance criteria} & - Pending coaches shown on the dashboard \newline - Approving one sport activates the coach \\ \hline
+\textbf{Priority / Points} & High / 2 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{US-11} & As a Admin, I want to change what each role may do so that the system follows the sports office policy. \\ \hline
+\textbf{Acceptance criteria} & - Permissions editable per role \newline - Admin cannot lock themselves out \\ \hline
+\textbf{Priority / Points} & Medium / 3 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{US-12} & As a Admin, I want to reset a forgotten password so that students are not locked out. \\ \hline
+\textbf{Acceptance criteria} & - Temporary password follows password rules \newline - User is signed out everywhere and notified \\ \hline
+\textbf{Priority / Points} & Medium / 2 \\ \hline
+\end{tabular}
+\end{center}
+
+\newpage
+\section{Design Phase}
+This chapter gives at least two significant cases of each design diagram.
+
+\subsection{Class Diagram}
+The first class diagram covers people, roles, teams and auditions; the second covers equipment, facilities and maintenance. Filled diamonds are compositions; numbers at line ends are multiplicities.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/class-users-teams.png}
+\caption{Class diagram: users, roles, teams and auditions}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/class-equipment-facilities.png}
+\caption{Class diagram: equipment, facilities and maintenance}
+\end{figure}
+
+\subsection{Sequence Diagram}
+The first sequence diagram shows how a booking is made, including the alternative when another user takes the slot at the same moment. The second shows the officer recording a damaged return, which updates stock and creates a repair job and a fine in one transaction.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/sequence-book-facility.png}
+\caption{Sequence diagram: booking a facility}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/sequence-damaged-return.png}
+\caption{Sequence diagram: recording a damaged return}
+\end{figure}
+
+\subsection{Collaboration Diagram}
+Collaboration diagrams show an interaction as the objects and links involved, with numbered messages.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/collaboration-login.png}
+\caption{Collaboration diagram: logging in}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/collaboration-issue.png}
+\caption{Collaboration diagram: issuing equipment}
+\end{figure}
+
+\subsection{State Chart Diagrams}
+The state charts show the life cycle of a repair job, an equipment request with its issue, and a booking.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/state-maintenance.png}
+\caption{State chart: maintenance request}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/state-equipment-request.png}
+\caption{State chart: equipment request and issue}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/state-booking.png}
+\caption{State chart: facility booking}
+\end{figure}
+
+\newpage
+\section{Implementation}
+The system is implemented as a Flutter application (about 20,000 lines of Dart) and a Node.js REST API (about 6,600 lines of JavaScript) with 107 endpoints over a PostgreSQL database of 29 tables.
+
+\subsection{Component Diagrams}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.85\textheight,keepaspectratio]{figures/component-system.png}
+\caption{Component diagram of the whole system}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/component-app.png}
+\caption{Component diagram of the Flutter app}
+\end{figure}
+
+\subsection{Deployment Diagrams}
+The first deployment diagram is the setup used for development and the laptop demonstration; the second is the cloud deployment.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/deployment-local.png}
+\caption{Deployment diagram: laptop (development and demo)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{figures/deployment-cloud.png}
+\caption{Deployment diagram: cloud}
+\end{figure}
+
+\subsection{Screenshots}
+Screenshots of the running application at phone size (375 x 812) with the demonstration data.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=0.85\linewidth]{figures/01-login.jpg}
+\captionof{figure}{Login}
+\end{minipage}\hfill
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=0.85\linewidth]{figures/02-student-home.jpg}
+\captionof{figure}{Student home}
+\end{minipage}\hfill
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=0.85\linewidth]{figures/03-student-equipment.jpg}
+\captionof{figure}{Equipment catalogue}
+\end{minipage}\hfill
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=0.85\linewidth]{figures/04-student-booking.jpg}
+\captionof{figure}{Booking a court}
+\end{minipage}\hfill
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=0.85\linewidth]{figures/05-officer-dashboard.jpg}
+\captionof{figure}{Sports Officer dashboard}
+\end{minipage}\hfill
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=0.85\linewidth]{figures/06-officer-issue-desk.jpg}
+\captionof{figure}{Issue desk}
+\end{minipage}\hfill
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=0.85\linewidth]{figures/07-officer-maintenance.jpg}
+\captionof{figure}{Maintenance monitor}
+\end{minipage}\hfill
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=0.85\linewidth]{figures/08-coach-home.jpg}
+\captionof{figure}{Coach home}
+\end{minipage}\hfill
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=0.85\linewidth]{figures/09-coach-audition.jpg}
+\captionof{figure}{Audition and applicants}
+\end{minipage}\hfill
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=0.85\linewidth]{figures/10-staff-home.jpg}
+\captionof{figure}{Maintenance staff home}
+\end{minipage}\hfill
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=0.85\linewidth]{figures/11-admin-dashboard.jpg}
+\captionof{figure}{Admin console}
+\end{minipage}\hfill
+\begin{minipage}{0.45\textwidth}
+\centering
+\includegraphics[width=0.85\linewidth]{figures/12-admin-reports.jpg}
+\captionof{figure}{Admin reports}
+\end{minipage}\hfill
+\end{figure}
+
+\newpage
+\section{Testing}
+\subsection{Test Plan}
+\textbf{Objective.} To verify that every functional requirement (FR-01 to FR-17) works as specified for all five roles, that business rules cannot be bypassed, and that the app is usable on small screens.
+
+\textbf{Scope}
+\begin{itemize}
+  \item Backend API: every endpoint, validation, authorization and business rule
+  \item Database: constraints, triggers and migrations
+  \item Flutter app: every screen for every role, navigation and error handling
+  \item End-to-end: complete workflows across roles against the real backend
+\end{itemize}
+
+\textbf{Approach}
+\begin{center}
+\begin{tabular}{|p{0.263\linewidth}|p{0.677\linewidth}|}
+\hline
+\textbf{Level} & \textbf{How} \\ \hline
+Unit and integration (backend) & Jest + Supertest against a real PostgreSQL test database that is rebuilt before each test file \\ \hline
+Widget tests (app) & flutter\_test with a fake backend that returns responses captured from the real API \\ \hline
+Small-screen tests & Every screen rendered at 320 $\times$ 640 px with 130 \% text size; any overflow fails the test \\ \hline
+Cross-checks & Every API call made by the app is matched against the routes the backend registers \\ \hline
+End-to-end & One connected story driven through the app by all five roles against a backend on the test database \\ \hline
+Peer testing & Each module tested by a team member who did not build it \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Environment}
+\begin{itemize}
+  \item Windows 11 laptop, Node.js 24, PostgreSQL 16, Flutter 3
+  \item Chrome at phone size (375 $\times$ 812) for manual and end-to-end testing
+\end{itemize}
+
+\textbf{Completion criteria}
+\begin{itemize}
+  \item All automated tests pass
+  \item No open defect of high severity
+  \item Every role can complete its main workflow end to end
+\end{itemize}
+
+\textbf{Automated test results}
+\begin{center}
+\begin{tabular}{|p{0.470\linewidth}|p{0.188\linewidth}|p{0.282\linewidth}|}
+\hline
+\textbf{Suite} & \textbf{Tests} & \textbf{Result} \\ \hline
+Backend (Jest + Supertest) & 554 & All passed \\ \hline
+App (flutter\_test widget tests) & 218 & All passed \\ \hline
+Static analysis (flutter analyze) & - & No issues \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{Test Cases}
+\begin{longtable}{|p{0.075\linewidth}|p{0.141\linewidth}|p{0.310\linewidth}|p{0.320\linewidth}|p{0.094\linewidth}|}
+\hline
+\textbf{ID} & \textbf{Module} & \textbf{Test} & \textbf{Expected result} & \textbf{Result} \\ \hline
+\endhead
+TC-01 & Login & Log in with correct email and password & Dashboard of the user's role opens & Pass \\ \hline
+TC-02 & Login & Log in with a wrong password & ``Email or password is incorrect''; no hint which is wrong & Pass \\ \hline
+TC-03 & Login & 11 wrong logins within 15 minutes & Further attempts blocked with ``try again later'' & Pass \\ \hline
+TC-04 & Registration & Register a student with a gmail.com address & Rejected: must be an @thapar.edu address & Pass \\ \hline
+TC-05 & Registration & Register with year 5 & Rejected: year must be 1–4, M.Tech or PhD & Pass \\ \hline
+TC-06 & Authorization & Student calls an admin endpoint & 403 Forbidden & Pass \\ \hline
+TC-07 & Equipment & Request an item that is in stock & Request ACCEPTED, available units reduced & Pass \\ \hline
+TC-08 & Equipment & Request when stock is zero & Request WAITLISTED & Pass \\ \hline
+TC-09 & Equipment & Student requests a second cricket item & Refused: one item per sport & Pass \\ \hline
+TC-10 & Equipment & Student with unpaid fine makes a request & Refused with the fine amount & Pass \\ \hline
+TC-11 & Issue desk & Return 1 unit as damaged with Rs.~200 fine & Maintenance job created, fine recorded & Pass \\ \hline
+TC-12 & Issue desk & Mark an item lost before 7 days overdue & Refused: too early & Pass \\ \hline
+TC-13 & Booking & Book a free 1-hour slot tomorrow & Booking CONFIRMED & Pass \\ \hline
+TC-14 & Booking & Two users book the same slot at the same time & Exactly one succeeds, the other gets ``slot unavailable'' & Pass \\ \hline
+TC-15 & Booking & Student books 3 hours & Refused: maximum 2 hours & Pass \\ \hline
+TC-16 & Facility block & Block a facility over an existing booking & Booking cancelled by block, user notified & Pass \\ \hline
+TC-17 & Booking & Booking ended more than a day ago & Scheduled job marks it COMPLETED & Pass \\ \hline
+TC-18 & Maintenance & Staff marks job repaired without remarks & Refused: remarks required & Pass \\ \hline
+TC-19 & Maintenance & Officer reopens a repaired job without remarks & Refused: say why it is reopened & Pass \\ \hline
+TC-20 & Maintenance & Officer accepts a write-off & Units removed from stock, job CLOSED & Pass \\ \hline
+TC-21 & Audition & Ineligible student (wrong gender) applies & Refused: not eligible & Pass \\ \hline
+TC-22 & Audition & Coach finalises with undecided applicants & Undecided rejected, decisions locked & Pass \\ \hline
+TC-23 & Teams & Student accepts an invitation to a full team & Refused: team is full & Pass \\ \hline
+TC-24 & Admin & Admin deactivates their own account & Refused: cannot change own account & Pass \\ \hline
+TC-25 & Admin & Admin resets a student's password & Old sessions end; new password works; user notified & Pass \\ \hline
+TC-26 & Admin & Remove ``manage users'' from the Admin role & Refused: admin lockout protection & Pass \\ \hline
+TC-27 & App & Open every screen at 320 px with 130 \% text & No layout overflow & Pass \\ \hline
+TC-28 & App & Log out of all devices with no network & Error shown; user stays signed in & Pass \\ \hline
+\end{longtable}
+
+\subsection{Test Reports by Peers}
+Each part of the system was tested by a team member who did not build it. The defects listed are the real ones found; all were fixed and retested.
+
+\paragraph{Backend API and database (built by Soumya)}
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{Module} & Backend API and database (built by Soumya) \\ \hline
+\textbf{Tested by} & Himasri Chadalavada (1024240038) \\ \hline
+\textbf{What was tested} & All 107 endpoints through the app and Postman; business rules for equipment, bookings, maintenance, teams and auditions; permissions of each role. \\ \hline
+\textbf{Results} & Automated: 554 backend tests passed. Manual: every role's workflow completed against the backend. \\ \hline
+\textbf{Verdict} & Accepted \\ \hline
+\end{tabular}
+\end{center}
+
+\textit{Defects found}
+\begin{center}
+\begin{tabular}{|p{0.564\linewidth}|p{0.122\linewidth}|p{0.254\linewidth}|}
+\hline
+\textbf{Defect} & \textbf{Severity} & \textbf{Status} \\ \hline
+A notification about a user's own account (role changed, account reactivated) did not open any screen & Low & Fixed: opens the profile \\ \hline
+No way for a forgotten password to be reset & Medium & Fixed: Admin password reset endpoint added \\ \hline
+Student year allowed 5, but the college has no fifth year; M.Tech and PhD were missing & Medium & Fixed: years 1–4, M.Tech, PhD (new migration) \\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{Flutter app (built by Himasri)}
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{Module} & Flutter app (built by Himasri) \\ \hline
+\textbf{Tested by} & Soumya Smita Sahoo (1024240041) \\ \hline
+\textbf{What was tested} & Every screen of all five roles at phone size, small screens with large text, error and empty states, navigation and deep links. \\ \hline
+\textbf{Results} & Automated: 218 app tests passed. Manual: complete run of each role in Chrome at 375 $\times$ 812. \\ \hline
+\textbf{Verdict} & Accepted \\ \hline
+\end{tabular}
+\end{center}
+
+\textit{Defects found}
+\begin{center}
+\begin{tabular}{|p{0.564\linewidth}|p{0.122\linewidth}|p{0.254\linewidth}|}
+\hline
+\textbf{Defect} & \textbf{Severity} & \textbf{Status} \\ \hline
+Confirm-dialog buttons broke long labels mid-word (``Irreparabl/e'') & Low & Fixed: buttons stack when the label does not fit \\ \hline
+``Log out of all devices'' claimed success with no network & High & Fixed: shows the error and stays signed in \\ \hline
+Registration screen overflowed on a 320 px phone with large text & Medium & Fixed \\ \hline
+No-show and Cancel buttons drawn outside the booking card & Low & Fixed: buttons inside the card \\ \hline
+Home screens repeated the bottom-tab options & Low & Fixed: repeated buttons removed \\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{Complete system, end to end}
+\begin{center}
+\begin{tabular}{|p{0.24\linewidth}|p{0.68\linewidth}|}
+\hline
+\textbf{Module} & Complete system, end to end \\ \hline
+\textbf{Tested by} & Gaganpreet Kaur (1024240044) \\ \hline
+\textbf{What was tested} & One connected story across all roles: student requests and books; officer issues, takes back damaged and fines; staff repairs; coach runs an audition; student joins the team; admin approves a coach, closes repairs, settles the fine and checks the audit log. \\ \hline
+\textbf{Results} & Every step worked; the audit log listed every action in order; dashboards and reports reflected the changes. \\ \hline
+\textbf{Verdict} & Accepted \\ \hline
+\end{tabular}
+\end{center}
+
+\textit{Defects found}
+\begin{center}
+\begin{tabular}{|p{0.564\linewidth}|p{0.122\linewidth}|p{0.254\linewidth}|}
+\hline
+\textbf{Defect} & \textbf{Severity} & \textbf{Status} \\ \hline
+Sport tags read by screen readers as ``Status: Cricket'' & Low & Fixed \\ \hline
+``Accept write-off'' label cut off on a 375 px phone & Low & Fixed: buttons stacked \\ \hline
+Past bookings stayed ``Confirmed'' on a server with scheduled jobs switched off & Low & Configuration fixed; jobs now run \\ \hline
+\end{tabular}
+\end{center}
+
+\end{document}
